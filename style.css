@@ -149,6 +149,8 @@ img{ user-select:none; -webkit-user-drag:none; }
 .msg-bubble{ max-width:75%; padding:10px 15px; border-radius:20px; font-size:14px; line-height:1.6; box-shadow:0 1px 4px rgba(11,11,12,.06); }
 .msg-mine{ align-self:flex-start; background:linear-gradient(135deg,#0B0B0C,#2C2C2E); color:#fff; border-bottom-left-radius:6px; }
 .msg-theirs{ align-self:flex-end; background:var(--bg-sunk); border:1px solid var(--line); border-bottom-right-radius:6px; }
+.msg-bubble a{ color:#5AC8FA !important; text-decoration:underline; }
+.msg-theirs a{ color:var(--accent) !important; }
 .msg-time{ font-size:10px; opacity:.6; margin-top:4px; }
 #chat-input-bar{ display:flex; gap:8px; align-items:center; padding:10px; margin:10px; border-radius:24px; position:sticky; bottom:10px; }
 #chat-input-bar input{ flex:1; min-width:0; border:none; background:transparent; padding:8px 10px; font-size:14px; outline:none; }
@@ -213,6 +215,15 @@ input,textarea,select{ font-family:"IBM Plex Sans Arabic",sans-serif; font-weigh
 .screen{ display:none; animation:fadeUp .35s ease; }
 .screen.active{ display:block; }
 @keyframes fadeUp{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+.post{ animation:postIn .4s ease; }
+@keyframes postIn{ from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+.post:active{ transform:scale(.995); }
+.post-text{ animation:textFade .5s ease; }
+@keyframes textFade{ from{opacity:0;} to{opacity:1;} }
+.like-btn.liked svg{ animation:likePop .35s ease; }
+@keyframes likePop{ 0%{transform:scale(1);} 40%{transform:scale(1.35);} 100%{transform:scale(1);} }
+.msg-bubble{ animation:msgIn .3s ease; }
+@keyframes msgIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
 
 .topbar{
   position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between;
@@ -334,16 +345,21 @@ input,textarea,select{ font-family:"IBM Plex Sans Arabic",sans-serif; font-weigh
 .badge svg{ width:10px; height:10px; stroke:#fff; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
 .badge svg{ width:11px; height:11px; stroke:#fff; stroke-width:3; fill:none; }
 .badge-pro{ background:var(--gold); }
-.badge-investigator{ background:var(--violet); }
+.badge-investigator{ background:linear-gradient(135deg,#7C6CE6,#5E5CE6); box-shadow:0 0 0 2px rgba(94,92,230,.22), 0 2px 6px rgba(94,92,230,.4); }
 .badge-app{ background:radial-gradient(circle at 30% 30%, #3A3A3D, #0B0B0C 70%); box-shadow:0 0 0 1.5px #C9A45C, 0 0 0 3px rgba(0,0,0,.15), 0 2px 6px rgba(0,0,0,.4); }
 .badge-student{ background:linear-gradient(135deg,#0FA968,#0C7A4E); }
 .badge-developer{ background:linear-gradient(135deg,#0A84FF,#5E5CE6,#7C3AED); box-shadow:0 0 0 2px rgba(94,92,230,.18), 0 2px 6px rgba(94,92,230,.35); }
 .badge-engineer{ background:linear-gradient(135deg,#F5A623,#D9720A); box-shadow:0 0 0 2px rgba(245,166,35,.18), 0 2px 6px rgba(217,114,10,.35); }
-.badge-company{ background:linear-gradient(135deg,#17A2B8,#0D6E7D); box-shadow:0 0 0 2px rgba(23,162,184,.18), 0 2px 6px rgba(13,110,125,.35); }
+.badge-company{ background:linear-gradient(135deg,#22B8CF,#0D6E7D); box-shadow:0 0 0 2px rgba(34,184,207,.22), 0 2px 6px rgba(13,110,125,.4); }
 .badge-general{ background:var(--accent); }
 .badge-courses{ background:linear-gradient(135deg,#7C3AED,#5B21B6); box-shadow:0 0 0 2px rgba(124,58,237,.18), 0 2px 6px rgba(91,33,182,.35); }
-.badge-teacher{ background:linear-gradient(135deg,#0891B2,#0E7490); box-shadow:0 0 0 2px rgba(8,145,178,.18), 0 2px 6px rgba(14,116,144,.35); }
+.badge-teacher{ background:linear-gradient(135deg,#14B8C4,#0E7490); box-shadow:0 0 0 2px rgba(20,184,196,.22), 0 2px 6px rgba(14,116,144,.4); }
 .badge-oversight{ background:linear-gradient(135deg,#B91C1C,#7F1D1D); box-shadow:0 0 0 2px rgba(185,28,28,.2), 0 2px 6px rgba(127,29,29,.4); }
+.badge-cybersecurity{ background:linear-gradient(135deg,#334155,#0F172A); box-shadow:0 0 0 2px rgba(51,65,85,.22), 0 2px 6px rgba(15,23,42,.4); }
+.badge-ai{ background:linear-gradient(135deg,#818CF8,#4338CA); box-shadow:0 0 0 2px rgba(99,102,241,.22), 0 2px 6px rgba(67,56,202,.4); }
+.badge-creator{ background:linear-gradient(135deg,#F472B6,#BE185D); box-shadow:0 0 0 2px rgba(244,114,182,.22), 0 2px 6px rgba(190,24,93,.4); }
+.badge-medical{ background:linear-gradient(135deg,#EF4444,#991B1B); box-shadow:0 0 0 2px rgba(239,68,68,.22), 0 2px 6px rgba(153,27,27,.4); }
+.badge-artist{ background:linear-gradient(135deg,#FBBF24,#B45309); box-shadow:0 0 0 2px rgba(251,191,36,.22), 0 2px 6px rgba(180,83,9,.4); }
 .badge[data-badge-user]{ cursor:pointer; }
 .verify-reason-overlay .verify-reason-icon{ width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
 .verify-reason-overlay .verify-reason-icon svg{ width:24px; height:24px; stroke:#fff; fill:none; stroke-width:2; }

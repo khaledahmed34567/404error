@@ -182,6 +182,11 @@ function badgeIcon(type){
   if(type==="courses") return `<circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3V9z"/>`;
   if(type==="teacher") return `<path d="M2 3h16v14H6l-4 4V3z"/><path d="M22 8v10a2 2 0 01-2 2H8"/>`;
   if(type==="oversight") return `<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>`;
+  if(type==="cybersecurity") return `<path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9.5 12l1.8 1.8L15 10"/>`;
+  if(type==="ai") return `<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/><path d="M8 15c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5"/>`;
+  if(type==="creator") return `<path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/>`;
+  if(type==="medical") return `<path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/><path d="M12 8v8M8 12h8"/>`;
+  if(type==="artist") return `<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.3"/><circle cx="14" cy="8.5" r="1.3"/><circle cx="16.5" cy="12.5" r="1.3"/><path d="M12 21a3 3 0 01-3-3c0-1 1-1.5 1-2.5A2.5 2.5 0 0012 13"/>`;
   return `<path d="M20 6L9 17l-5-5"/>`;
 }
 function badgeHTML(type, username){
@@ -197,7 +202,12 @@ function badgeHTML(type, username){
     general: {cls:"badge-general", title:"حساب موثّق"},
     courses: {cls:"badge-courses", title:"منصة كورسات موثّقة"},
     teacher: {cls:"badge-teacher", title:"معلّم موثّق"},
-    oversight: {cls:"badge-oversight", title:"رقابة علمية وبرمجية وهندسية"}
+    oversight: {cls:"badge-oversight", title:"رقابة علمية وبرمجية وهندسية"},
+    cybersecurity: {cls:"badge-cybersecurity", title:"خبير أمن سيبراني موثّق"},
+    ai: {cls:"badge-ai", title:"متخصص ذكاء اصطناعي موثّق"},
+    creator: {cls:"badge-creator", title:"صانع محتوى موثّق"},
+    medical: {cls:"badge-medical", title:"حساب طبي موثّق"},
+    artist: {cls:"badge-artist", title:"فنان أو مصمم موثّق"}
   };
   const c = map[type]; if(!c) return "";
   const clickAttr = username ? `data-badge-user="${username}" data-badge-type="${type}"` : "";
@@ -214,7 +224,12 @@ const VERIFICATION_REASON_DEFAULTS = {
   general: "حساب موثّق ضمن التوثيق العام المتاح لمشتركي Plus.",
   courses: "منصة أو حساب تعليمي متخصص في الكورسات والفيديوهات التعليمية تم التحقق منه وتوثيقه من فريق Aether.",
   teacher: "معلّم تم التحقق من صفته المهنية التعليمية وتوثيقه من فريق Aether.",
-  oversight: "حساب مسؤول عن الرقابة العلمية ومراجعة المحتوى البرمجي والهندسي والمنشورات والمنح داخل التطبيق."
+  oversight: "حساب مسؤول عن الرقابة العلمية ومراجعة المحتوى البرمجي والهندسي والمنشورات والمنح داخل التطبيق.",
+  cybersecurity: "حساب متخصص في مجال الأمن السيبراني تم التحقق من خبرته وتوثيقه من فريق Aether.",
+  ai: "حساب متخصص في مجال الذكاء الاصطناعي تم التحقق من خبرته وتوثيقه من فريق Aether.",
+  creator: "صانع محتوى تم التحقق من حسابه وتوثيقه من فريق Aether.",
+  medical: "حساب طبي تم التحقق من صفته المهنية وتوثيقه من فريق Aether.",
+  artist: "فنان أو مصمم تم التحقق من حسابه وتوثيقه من فريق Aether."
 };
 const VERIFICATION_FEATURES = {
   pro: ["شارة ذهبية مميزة بجانب اسمك في كل مكان بالتطبيق","أولوية الظهور في نتائج البحث والاقتراحات","علامة حساب موثوق تزيد ثقة متابعينك في محتواك","دعوة لتجربة أي ميزة جديدة قبل الجميع","تثبيت شارتك في أي منشور معاد مشاركته","أولوية الحصول على أي ميزة تجريبية جديدة قبل إطلاقها للجميع","شارة ملف شخصي متحركة بتأثير بصري مميز","دخول لقناة تحديثات خاصة بمشتركي Pro","أرشفة غير محدودة للمنشورات في المحفوظات"],
@@ -227,14 +242,18 @@ const VERIFICATION_FEATURES = {
   general: ["شارة توثيق عامة تناسب مشتركي باقة Plus","زيادة ثقة متابعينك بحسابك الموثّق","أولوية أعلى قليلاً في نتائج البحث","إمكانية تقديم بلاغات بأولوية أعلى","علامة موثوقية تظهر في كل تعليقاتك"],
   courses: ["شارة أرجوانية مميزة لمنصات وحسابات الكورسات التعليمية","إمكانية رفع كورسات وفيديوهات تعليمية كاملة كمنشورات","بطاقة كورس مخصصة تعرض العنوان والفيديو بشكل احترافي","ظهور ضمن تصنيف خاص بمنصات التعليم","دعم فني مخصص لحسابات الكورسات","أولوية الظهور في نتائج البحث التعليمي","إمكانية تثبيت أشهر كورس في أعلى بروفايلك","إحصائية بعدد مشاهدات كل كورس تنشره","شارة موثوقية على كل فيديو تعليمي تشاركه"],
   teacher: ["شارة توثيق خاصة بالمعلمين","ظهور ضمن تصنيف خاص بالمعلمين الموثّقين","دعم فني بأولوية","علامة موثوقية على المحتوى التعليمي","أولوية الظهور في نتائج البحث التعليمي","إمكانية إضافة المادة أو التخصص الدراسي في البروفايل","شارة «معلّم يجيب على الأسئلة» في المنشورات التعليمية","إمكانية تثبيت منشور تعليمي في أعلى بروفايلك","دخول مبكر لأي ميزة تعليمية جديدة"],
-  oversight: ["شارة مميزة تدل على صلاحية رقابية رسمية","صلاحية مراجعة المنشورات والمنح داخل التطبيق","أولوية قصوى في التعامل مع البلاغات التقنية والعلمية","ثقة إضافية من باقي المستخدمين والحسابات الموثّقة","دعم مباشر من فريق Aether","إمكانية حذف أو تثبيت أي منشور مخالف مباشرة","الاطلاع على البلاغات التقنية والعلمية أولاً","شارة «جهة رقابية معتمدة» تظهر في كل تفاعلاتك","صلاحية التنسيق المباشر مع فريق Aether في القرارات الرقابية"]
+  oversight: ["شارة مميزة تدل على صلاحية رقابية رسمية","صلاحية مراجعة المنشورات والمنح داخل التطبيق","أولوية قصوى في التعامل مع البلاغات التقنية والعلمية","ثقة إضافية من باقي المستخدمين والحسابات الموثّقة","دعم مباشر من فريق Aether","إمكانية حذف أو تثبيت أي منشور مخالف مباشرة","الاطلاع على البلاغات التقنية والعلمية أولاً","شارة «جهة رقابية معتمدة» تظهر في كل تفاعلاتك","صلاحية التنسيق المباشر مع فريق Aether في القرارات الرقابية"],
+  cybersecurity: ["شارة داكنة مميزة تدل على خبرة أمن سيبراني موثّقة","ظهور ضمن تصنيف خاص بخبراء الأمن السيبراني","أولوية الرد على استفساراتك التقنية الأمنية","علامة موثوقية على أي تحذير أو نصيحة أمنية تنشرها","دعم فني بأولوية"],
+  ai: ["شارة بنفسجية مميزة لخبراء الذكاء الاصطناعي","ظهور ضمن تصنيف خاص بمتخصصي الذكاء الاصطناعي","أولوية الظهور في نتائج البحث التقني","علامة موثوقية على المحتوى المتعلق بالذكاء الاصطناعي","دعم فني بأولوية"],
+  creator: ["شارة وردية مميزة لصنّاع المحتوى","ظهور ضمن تصنيف خاص بصنّاع المحتوى","أولوية الظهور في الاقتراحات والاستكشاف","دعم فني بأولوية","علامة موثوقية على كل محتوى تنشره"],
+  medical: ["شارة حمراء مميزة للحسابات الطبية","ظهور ضمن تصنيف خاص بالحسابات الطبية الموثّقة","علامة موثوقية على أي معلومة صحية تنشرها","أولوية الظهور في نتائج البحث الطبي","دعم فني بأولوية"],
+  artist: ["شارة برتقالية مميزة للفنانين والمصممين","ظهور ضمن تصنيف خاص بالأعمال الفنية والتصميمية","أولوية الظهور في الاقتراحات والاستكشاف","علامة موثوقية على أعمالك الفنية","دعم فني بأولوية"]
 };
+const TYPE_LABELS = { pro:"برو", investigator:"محقق منه", developer:"مبرمج", engineer:"مهندس", app:"حساب رسمي", student:"طالب", company:"شركة", general:"توثيق عام", courses:"منصة كورسات", teacher:"معلّم", oversight:"رقابة علمية وبرمجية وهندسية", cybersecurity:"أمن سيبراني", ai:"ذكاء اصطناعي", creator:"صانع محتوى", medical:"طبي", artist:"فنان أو مصمم" };
 async function showVerificationReason(username, type){
   const overlay = document.createElement("div");
   overlay.className = "modal-overlay verify-reason-overlay";
-  const colorMap = { pro:"var(--gold)", investigator:"var(--violet)", developer:"linear-gradient(135deg,#0A84FF,#5E5CE6)", app:"radial-gradient(circle at 30% 30%, #3A3A3D, #0B0B0C 70%)", student:"linear-gradient(135deg,#0FA968,#0C7A4E)", engineer:"linear-gradient(135deg,#F5A623,#D9720A)", company:"linear-gradient(135deg,#17A2B8,#0D6E7D)", general:"var(--accent)", courses:"linear-gradient(135deg,#7C3AED,#5B21B6)", teacher:"linear-gradient(135deg,#0891B2,#0E7490)", oversight:"linear-gradient(135deg,#B91C1C,#7F1D1D)" };
-  /* المبرمجين بياخدوا الـ5 مميزات الخاصة بيهم + الـ5 مميزات بتاعة Pro مضافة عليهم = 10 */
-  const features = type==="developer" ? [...VERIFICATION_FEATURES.developer, ...VERIFICATION_FEATURES.pro] : (VERIFICATION_FEATURES[type] || []);
+  const colorMap = { pro:"var(--gold)", investigator:"var(--violet)", developer:"linear-gradient(135deg,#0A84FF,#5E5CE6)", app:"radial-gradient(circle at 30% 30%, #3A3A3D, #0B0B0C 70%)", student:"linear-gradient(135deg,#0FA968,#0C7A4E)", engineer:"linear-gradient(135deg,#F5A623,#D9720A)", company:"linear-gradient(135deg,#17A2B8,#0D6E7D)", general:"var(--accent)", courses:"linear-gradient(135deg,#7C3AED,#5B21B6)", teacher:"linear-gradient(135deg,#0891B2,#0E7490)", oversight:"linear-gradient(135deg,#B91C1C,#7F1D1D)", cybersecurity:"linear-gradient(135deg,#1E293B,#0F172A)", ai:"linear-gradient(135deg,#6366F1,#4338CA)", creator:"linear-gradient(135deg,#EC4899,#BE185D)", medical:"linear-gradient(135deg,#DC2626,#991B1B)", artist:"linear-gradient(135deg,#F59E0B,#B45309)" };
   overlay.innerHTML = `<div class="modal-sheet" style="text-align:center;">
     <div class="modal-sheet-handle"></div>
     <div class="verify-reason-icon" style="background:${colorMap[type]||'var(--ink)'};">
@@ -242,7 +261,6 @@ async function showVerificationReason(username, type){
     </div>
     <h3 style="margin:0 0 8px;">سبب التوثيق</h3>
     <p id="verify-reason-text" style="font-size:13px; color:var(--ink-soft); line-height:1.8;">جاري التحميل...</p>
-    ${features.length ? `<h3 style="margin:14px 0 0; font-size:14px;">مميزات هذا التوثيق</h3><ul class="verify-feature-list">${features.map(f=>`<li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>${f}</li>`).join("")}</ul>` : ""}
   </div>`;
   overlay.onclick = (e)=>{ if(e.target===overlay) overlay.remove(); };
   document.body.appendChild(overlay);
@@ -445,21 +463,60 @@ async function resolveLoginIdentifierToEmail(identifier){
   return null;
 }
 
+/* حد أقصى 3 محاولات تسجيل دخول فاشلة كل 8 ساعات (تخزين محلي على الجهاز) */
+const LOGIN_ATTEMPT_LIMIT = 3;
+const LOGIN_ATTEMPT_WINDOW_MS = 8*3600*1000;
+function getLoginAttemptState(){
+  try{ return JSON.parse(localStorage.getItem("loginAttempts")||"null"); }catch(e){ return null; }
+}
+function registerFailedLoginAttempt(){
+  const now = Date.now();
+  let state = getLoginAttemptState();
+  if(!state || now - state.firstAttemptAt > LOGIN_ATTEMPT_WINDOW_MS){
+    state = { count:1, firstAttemptAt: now };
+  }else{
+    state.count++;
+  }
+  localStorage.setItem("loginAttempts", JSON.stringify(state));
+  return state;
+}
+function checkLoginAttemptsAllowed(){
+  const state = getLoginAttemptState();
+  if(!state) return { allowed:true };
+  const elapsed = Date.now() - state.firstAttemptAt;
+  if(elapsed > LOGIN_ATTEMPT_WINDOW_MS){ localStorage.removeItem("loginAttempts"); return { allowed:true }; }
+  if(state.count >= LOGIN_ATTEMPT_LIMIT){
+    const minutesLeft = Math.ceil((LOGIN_ATTEMPT_WINDOW_MS - elapsed)/60000);
+    return { allowed:false, minutesLeft };
+  }
+  return { allowed:true };
+}
+
 $("btn-login").onclick = async ()=>{
   const identifier = $("login-email").value.trim();
   const pass = $("login-password").value;
   $("login-error").style.display="none";
   if(!identifier || !pass){ $("login-error").textContent="اكتب بيانات الدخول وكلمة المرور"; $("login-error").style.display="block"; return; }
+  const attemptCheck = checkLoginAttemptsAllowed();
+  if(!attemptCheck.allowed){
+    const hrs = Math.floor(attemptCheck.minutesLeft/60), mins = attemptCheck.minutesLeft%60;
+    $("login-error").textContent = `تجاوزت الحد الأقصى للمحاولات (3). حاول تاني بعد ${hrs>0?hrs+' ساعة و':''}${mins} دقيقة`;
+    $("login-error").style.display="block";
+    return;
+  }
   const btn = $("btn-login"); btn.innerHTML='<div class="spinner"></div>'; btn.disabled=true;
   try{
     const email = await resolveLoginIdentifierToEmail(identifier);
     if(!email){
+      registerFailedLoginAttempt();
       $("login-error").textContent = "مفيش حساب بالبيانات دي";
       $("login-error").style.display="block";
     }else{
       await signInWithEmailAndPassword(auth, email, pass);
+      localStorage.removeItem("loginAttempts");
     }
   }catch(err){
+    registerFailedLoginAttempt();
     $("login-error").textContent = "بيانات الدخول غير صحيحة";
     $("login-error").style.display="block";
   }
@@ -778,10 +835,17 @@ $("btn-logout-everywhere").onclick = ()=>{
 $("btn-change-email").onclick = async ()=>{
   const newEmail = $("set-new-email").value.trim();
   if(!newEmail || !newEmail.includes("@")){ toast("اكتب إيميل صحيح"); return; }
+  const changeCount = myProfile.emailChangeCount || 0;
+  if(changeCount >= 3){
+    toast(`وصلت للحد الأقصى (3 مرات) لتغيير الإيميل — تواصل مع الفريق على ${SUPPORT_EMAIL}`);
+    return;
+  }
   const btn = $("btn-change-email"); const original = btn.textContent; btn.innerHTML='<div class="spinner spinner-dark"></div>'; btn.disabled=true;
   try{
     await verifyBeforeUpdateEmail(currentUser, newEmail);
-    toast("تم إرسال رابط التأكيد للإيميل الجديد — إيميلك الحالي هيفضل شغال لحد ما تأكّد");
+    await updateDoc(doc(db, USERS_COL, currentUser.uid), { emailChangeCount: changeCount+1 });
+    myProfile.emailChangeCount = changeCount+1;
+    toast(`تم إرسال رابط التأكيد للإيميل الجديد (${changeCount+1}/3 محاولات) — إيميلك الحالي هيفضل شغال لحد ما تأكّد`);
     $("set-new-email").value = "";
   }catch(e){
     console.error(e);
@@ -1103,6 +1167,21 @@ async function submitPost(textarea, maxLen, isCode){
   const text = textarea.value.trim();
   if(!text && !pendingComposerImages.length && !pendingAdminMedia){ toast("اكتب شيئًا أولاً"); return; }
   if(text.length > maxLen){ toast("النص طويل جدًا"); return; }
+
+  /* المستخدم المجاني محدود بـ3 منشورات في الساعة */
+  const isFreeTier = !myProfile.isAdmin && myProfile.planTier!=="plus" && myProfile.planTier!=="pro" && !myProfile.isStudentVerified;
+  if(isFreeTier){
+    try{
+      const oneHourAgo = new Date(Date.now() - 3600*1000);
+      const recentSnap = await getDocs(query(collection(db, POSTS_COL), where("authorId","==",currentUser.uid), limit(50)));
+      const recentCount = recentSnap.docs.filter(d=>{
+        const c = d.data().createdAt;
+        const ms = c?.toMillis ? c.toMillis() : (c ? new Date(c).getTime() : 0);
+        return ms >= oneHourAgo.getTime();
+      }).length;
+      if(recentCount >= 3){ toast("الحساب المجاني محدود بـ3 منشورات في الساعة — اشترك في Plus أو Pro للنشر بلا حدود"); return; }
+    }catch(e){ /* لو الفحص فشل، كمّل عادي */ }
+  }
 
   const detectedMedia = extractMediaLink(text);
   const finalMedia = (myProfile.isAdmin || myProfile.planTier==="pro") ? (pendingAdminMedia || detectedMedia) : null;
@@ -2579,10 +2658,11 @@ $("btn-add-link").onclick = ()=>{
 };
 
 /* ---------------- طلب التوثيق ---------------- */
-let pendingVerifyIdUrl = null;
+let pendingVerifyIdFrontUrl = null;
+let pendingVerifyIdBackUrl = null;
 function renderVerifyBox(p){
   const box = $("verify-status-box"); const form = $("verify-form");
-  const typeLabels = { pro:"برو", investigator:"محقق منه", developer:"مبرمج", engineer:"مهندس", app:"حساب رسمي", student:"طالب", company:"شركة", general:"توثيق عام", courses:"منصة كورسات", teacher:"معلّم", oversight:"رقابة علمية وبرمجية وهندسية" };
+  const typeLabels = TYPE_LABELS;
   if(p.verifiedType){
     box.innerHTML = `<div class="locked-note">حسابك موثّق بالفعل (${typeLabels[p.verifiedType]||p.verifiedType})</div>`;
     if(p.verifiedType==="engineer"){
@@ -2687,30 +2767,46 @@ function renderVerifyBox(p){
     form.classList.remove("hidden");
   }
 }
-$("btn-upload-id").onclick = ()=> $("verify-id-file").click();
-$("verify-id-file").addEventListener("change", async (e)=>{
-  const file = e.target.files[0]; if(!file) return;
-  const btn = $("btn-upload-id"); btn.innerHTML='<div class="spinner spinner-dark"></div>'; btn.disabled=true;
-  try{
-    const fd = new FormData(); fd.append("image", file);
-    const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method:"POST", body:fd });
-    const data = await res.json();
-    if(data.success){ pendingVerifyIdUrl = data.data.url; $("verify-id-status").textContent = "تم رفع الصورة بنجاح"; }
-    else{ toast("تعذر رفع الصورة"); }
-  }catch(err){ toast("تعذر رفع الصورة"); }
-  btn.textContent = "رفع صورة الهوية"; btn.disabled=false;
-});
+function uploadVerifyIdSide(fileInputId, btnId, onDone){
+  $(btnId).onclick = ()=> $(fileInputId).click();
+  $(fileInputId).addEventListener("change", async (e)=>{
+    const file = e.target.files[0]; if(!file) return;
+    const btn = $(btnId); const original = btn.textContent; btn.innerHTML='<div class="spinner spinner-dark"></div>'; btn.disabled=true;
+    try{
+      const fd = new FormData(); fd.append("image", file);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, { method:"POST", body:fd });
+      const data = await res.json();
+      if(data.success){ onDone(data.data.url); toast("تم رفع الصورة"); }
+      else{ toast("تعذر رفع الصورة"); }
+    }catch(err){ toast("تعذر رفع الصورة"); }
+    btn.textContent = original; btn.disabled=false;
+  });
+}
+uploadVerifyIdSide("verify-id-file-front","btn-upload-id-front", (url)=>{ pendingVerifyIdFrontUrl = url; $("verify-id-status").textContent = (pendingVerifyIdFrontUrl?"✓ الوش ":"")+(pendingVerifyIdBackUrl?"✓ الضهر":""); });
+uploadVerifyIdSide("verify-id-file-back","btn-upload-id-back", (url)=>{ pendingVerifyIdBackUrl = url; $("verify-id-status").textContent = (pendingVerifyIdFrontUrl?"✓ الوش ":"")+(pendingVerifyIdBackUrl?"✓ الضهر":""); });
 $("btn-submit-verify").onclick = async ()=>{
-  if(!pendingVerifyIdUrl){ toast("ارفع صورة الهوية الأول"); return; }
+  if(!pendingVerifyIdFrontUrl || !pendingVerifyIdBackUrl){ toast("ارفع صورة الهوية من الوجهين الأول"); return; }
   await addDoc(collection(db,"verificationRequests"), {
     uid: currentUser.uid, username: myProfile.username, fullName: myProfile.fullName,
-    type: $("verify-type").value, idPhotoUrl: pendingVerifyIdUrl, status:"pending", createdAt: serverTimestamp()
+    type: $("verify-type").value, idPhotoFrontUrl: pendingVerifyIdFrontUrl, idPhotoBackUrl: pendingVerifyIdBackUrl,
+    idNumberHidden: $("verify-hide-id-number").checked, status:"pending", createdAt: serverTimestamp()
   });
   await updateDoc(doc(db, USERS_COL, currentUser.uid), { verificationStatus:"pending" });
   myProfile.verificationStatus = "pending";
   toast("تم إرسال طلب التوثيق");
   renderVerifyBox(myProfile);
 };
+/* قائمة مرجعية بكل أنواع التوثيق ومميزاتها، تظهر في نفس صفحة طلب التوثيق */
+(function renderVerifyTypesReference(){
+  const el = document.getElementById("verify-types-reference");
+  if(!el) return;
+  el.innerHTML = Object.keys(TYPE_LABELS).filter(k=>k!=="app").map(key=>{
+    const feats = VERIFICATION_FEATURES[key] || [];
+    return `<div style="margin-bottom:10px;"><b style="font-size:12.5px;">${TYPE_LABELS[key]}</b>
+      <ul style="margin:4px 0 0; padding-inline-start:18px; font-size:11.5px; color:var(--ink-soft); line-height:1.7;">${feats.slice(0,3).map(f=>`<li>${f}</li>`).join("")}</ul>
+    </div>`;
+  }).join("");
+})();
 
 $("btn-open-verify-requests").onclick = ()=>{ renderVerifyRequests(); show("screen-verify-requests"); };
 $("btn-verify-requests-back").onclick = ()=> show("screen-settings");
@@ -2718,13 +2814,17 @@ async function renderVerifyRequests(){
   const snap = await getDocs(query(collection(db,"verificationRequests"), where("status","==","pending")));
   const wrap = $("verify-requests-list");
   if(snap.empty){ wrap.innerHTML = `<div class="empty-state"><p>مفيش طلبات توثيق حاليًا</p></div>`; return; }
-  const typeLabel = {pro:"توثيق برو", investigator:"محقق منه", developer:"مبرمجين"};
   const reqs = sortByCreatedAtDesc(snap.docs.map(d=>({id:d.id, ...d.data()})));
   wrap.innerHTML = reqs.map(r=>{
+    const frontUrl = r.idPhotoFrontUrl || r.idPhotoUrl;
     return `<div class="glass-card section-pad" style="margin-bottom:12px;">
       <div style="font-weight:700;">${r.fullName} <span class="post-username">@${r.username}</span></div>
-      <div class="chip" style="margin-top:8px;">${typeLabel[r.type]||r.type}</div>
-      <img src="${r.idPhotoUrl}" style="width:100%; border-radius:14px; margin-top:10px; border:1px solid var(--line);">
+      <div class="chip" style="margin-top:8px;">${TYPE_LABELS[r.type]||r.type}</div>
+      ${r.idNumberHidden ? `<div class="chip" style="margin-top:6px; margin-inline-start:6px;">الرقم القومي مخفي بطلب المستخدم</div>` : ""}
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        ${frontUrl ? `<img src="${frontUrl}" style="width:50%; border-radius:14px; border:1px solid var(--line);">` : ""}
+        ${r.idPhotoBackUrl ? `<img src="${r.idPhotoBackUrl}" style="width:50%; border-radius:14px; border:1px solid var(--line);">` : ""}
+      </div>
       <div style="display:flex; gap:8px; margin-top:12px;">
         <button class="btn btn-primary btn-sm" data-approve="${r.id}" data-uid="${r.uid}" data-type="${r.type}">قبول</button>
         <button class="btn btn-outline btn-sm" data-reject="${r.id}" data-uid="${r.uid}">رفض</button>
@@ -2732,8 +2832,13 @@ async function renderVerifyRequests(){
     </div>`;
   }).join("");
   wrap.querySelectorAll("[data-approve]").forEach(b=> b.onclick = async ()=>{
-    await updateDoc(doc(db, USERS_COL, b.dataset.uid), { verifiedType: b.dataset.type, verificationStatus:"approved" });
+    const noTrialTypes = ["app","oversight"];
+    const isTrialType = !noTrialTypes.includes(b.dataset.type);
+    const update = { verifiedType: b.dataset.type, verificationStatus:"approved" };
+    if(isTrialType) Object.assign(update, { trialActive:true, trialUsed:true, trialPlan:b.dataset.type, trialStartedAt: serverTimestamp(), paywallLocked:false });
+    await updateDoc(doc(db, USERS_COL, b.dataset.uid), update);
     await updateDoc(doc(db,"verificationRequests", b.dataset.approve), { status:"approved" });
+    if(isTrialType) notifyUser(b.dataset.uid, `تم قبول طلب توثيق «${TYPE_LABELS[b.dataset.type]||b.dataset.type}» — عندك تجربة مجانية 3 أيام، وبعدها هيلزم الدفع للاستمرار`);
     renderVerifyRequests();
   });
   wrap.querySelectorAll("[data-reject]").forEach(b=> b.onclick = async ()=>{
@@ -3700,7 +3805,7 @@ function openVerificationCenter(){
         </div>`;
         return;
       }
-      const typeLabels = { pro:"برو", investigator:"محقق منه", developer:"مبرمج", engineer:"مهندس", app:"حساب رسمي", student:"طالب", company:"شركة", general:"توثيق عام", courses:"منصة كورسات", teacher:"معلّم", oversight:"رقابة علمية وبرمجية وهندسية" };
+      const typeLabels = TYPE_LABELS;
       const features = u.verifiedType==="developer" ? [...VERIFICATION_FEATURES.developer, ...VERIFICATION_FEATURES.pro] : (VERIFICATION_FEATURES[u.verifiedType]||[]);
       resultEl.innerHTML = `<div class="glass-card section-pad">
         <div style="display:flex; align-items:center; gap:10px;">
@@ -3846,10 +3951,10 @@ function renderPagesList(){
 /* ============================================================
    الباقات والدفع (PayPal)
    ============================================================ */
-const FREE_FEATURES = ["نشر منشورات نصية بلا حدود","إعجاب وتعليق ومشاركة","غرفة البرمجة والدردشات العامة","رابط واحد فقط في البروفايل","ملف شخصي عام أو خاص","نشر ستوري تختفي تلقائيًا بعد 24 ساعة","تصدير نسخة من بياناتك في أي وقت","حذف حسابك نهائيًا من الإعدادات وقتما تحب","إشعارات فورية بأي رد أو تفاعل عبر شات فريق الدعم","دعوة أصدقائك عبر رابط دعوة مباشر","لوحة تحقق عامة لمعرفة حالة توثيق أي حساب"];
+const FREE_FEATURES = ["نشر حتى 3 منشورات نصية كل ساعة","إعجاب وتعليق ومشاركة","غرفة البرمجة والدردشات العامة","رابط واحد فقط في البروفايل","ملف شخصي عام أو خاص","نشر ستوري تختفي تلقائيًا بعد 24 ساعة","تصدير نسخة من بياناتك في أي وقت","حذف حسابك نهائيًا من الإعدادات وقتما تحب","إشعارات فورية بأي رد أو تفاعل عبر شات فريق الدعم","دعوة أصدقائك عبر رابط دعوة مباشر","لوحة تحقق عامة لمعرفة حالة توثيق أي حساب"];
 const CODE_ROOM_FEATURES = ["نسخ أي كود بزر واحد مباشرة للحافظة","بحث فوري داخل كل منشورات الغرفة","تصنيف المنشورات بوسم (سؤال / شرح / مشروع / أدوات / وظائف) وفلترة بيها","تحديد تعليق كـ«أفضل إجابة» على أي سؤال","متابعة سؤال معيّن وأخذ إشعار فوري بأي رد جديد عليه","تثبيت منشور في أعلى الغرفة (لمشتركي Pro والأدمن)","فرز المنشورات حسب الأحدث أو الأكثر تفاعلاً","متابعة وسم كامل وأخذ إشعار بأي منشور جديد بيه","شريط إحصائيات فوري: عدد الأسئلة المفتوحة والمحلولة","شارة «إجابات مميزة» على بروفايلك تتزايد تلقائيًا"];
 const PLANS = {
-  plus: { name:"باقة Plus", features:["فتح معظم مميزات التطبيق بما فيها التقديم على توثيق عام","رفع صور وفيديوهات وملفات بلا حدود إضافية","دعم فني بأولوية","شارة مميزة على المنشورات","حتى 3 روابط في البروفايل","اختيار مدة الستوري (24 أو 12 ساعة)","معرفة عدد مشاهدات الستوري الإجمالي","إرسال الصور في الشات","متابعة حتى 5 أسئلة في غرفة البرمجة والتنبيه عند الرد عليها","شارة اسمك المميزة تظهر في التعليقات أيضًا","تثبيت تعليق واحد في أعلى تعليقات منشورك","عرض آخر ظهور لك في بروفايلك للمتابعين"],
+  plus: { name:"باقة Plus", features:["نشر منشورات بلا حدود بدون قيد الساعة","فتح معظم مميزات التطبيق بما فيها التقديم على توثيق عام","رفع صور وفيديوهات وملفات بلا حدود إضافية","دعم فني بأولوية","شارة مميزة على المنشورات","حتى 3 روابط في البروفايل","اختيار مدة الستوري (24 أو 12 ساعة)","معرفة عدد مشاهدات الستوري الإجمالي","إرسال الصور في الشات","متابعة حتى 5 أسئلة في غرفة البرمجة والتنبيه عند الرد عليها","شارة اسمك المميزة تظهر في التعليقات أيضًا","تثبيت تعليق واحد في أعلى تعليقات منشورك","عرض آخر ظهور لك في بروفايلك للمتابعين"],
     tiers:[{label:"أسبوعي", egp:60, usd:1, days:7},{label:"شهري", egp:150, usd:2, days:30},{label:"3 أشهر", egp:450, usd:5, days:90},{label:"سنوي", egp:1800, usd:20, days:365}] },
   pro: { name:"باقة Pro (مبرمجين وتوثيق)", features:["كل مميزات Plus مضافًا إليها","إمكانية التقديم على شارة توثيق برو أو مبرمج أو شركة","إخفاء عدد المتابعين والمتابَعين عن الزوار تلقائيًا","حتى 8 روابط في البروفايل","دخول مبكر لمميزات غرفة البرمجة","دعم فني مباشر من الفريق","تحديد مدة مخصصة للستوري بالساعة والدقيقة","قائمة تفصيلية بمن شاهد الستوري وتفاعل معها مع إمكانية الرد عليهم","إعادة مشاركة الستوري في الشات حتى لو كانت صورة","رفع حتى 10 صور في المنشور الواحد بعرض كاروسيل زي إنستجرام","تثبيت منشوراتك في أعلى غرفة البرمجة","إرسال أكتر من صورة في نفس محادثة الشات","متابعة عدد غير محدود من الأسئلة في غرفة البرمجة","أولوية ظهور منشوراتك في الاقتراحات والبحث","جدولة نشر منشوراتك لوقت لاحق تختاره","حفظ الاستوريز كـ«لحظات» دائمة على بروفايلك","تحميل نسخة أصلية من صور منشوراتك الخاصة","تضمين روابط يوتيوب والفيديوهات تلقائيًا داخل منشوراتك","نقطة «متصل الآن» خضراء حية بجانب صورتك الشخصية"],
     tiers:[{label:"شهري", egp:250, usd:4, days:30},{label:"نصف سنوي", egp:1400, usd:20, days:182},{label:"سنة كاملة", egp:2800, usd:35, days:365}] }
@@ -4243,6 +4348,11 @@ function renderAdminList(users){
           <option value="student" ${u.verifiedType==='student'?'selected':''}>طالب</option>
           <option value="teacher" ${u.verifiedType==='teacher'?'selected':''}>معلّم</option>
           <option value="oversight" ${u.verifiedType==='oversight'?'selected':''}>رقابة علمية وبرمجية وهندسية</option>
+          <option value="cybersecurity" ${u.verifiedType==='cybersecurity'?'selected':''}>أمن سيبراني</option>
+          <option value="ai" ${u.verifiedType==='ai'?'selected':''}>ذكاء اصطناعي</option>
+          <option value="creator" ${u.verifiedType==='creator'?'selected':''}>صانع محتوى</option>
+          <option value="medical" ${u.verifiedType==='medical'?'selected':''}>طبي</option>
+          <option value="artist" ${u.verifiedType==='artist'?'selected':''}>فنان أو مصمم</option>
           <option value="app" ${u.verifiedType==='app'?'selected':''}>حساب التطبيق</option>
         </select>
         <button class="btn btn-sm btn-outline" data-edit-reason="${u.id}" data-reason="${(u.verificationReason||'').replace(/"/g,'&quot;')}">سبب التوثيق</button>
@@ -4301,13 +4411,15 @@ function renderAdminList(users){
   });
   $("admin-users-list").querySelectorAll("[data-verify]").forEach(sel=> sel.onchange = async ()=>{
     try{
-      const isTrialType = sel.value==="company" || sel.value==="general";
+      /* تجربة مجانية 3 أيام لكل أنواع التوثيق ما عدا الرسمي والرقابي (دول دايمين ومش مدفوعين) */
+      const noTrialTypes = ["app","oversight","","null"];
+      const isTrialType = sel.value && !noTrialTypes.includes(sel.value);
       const update = { verifiedType: sel.value || null };
       if(isTrialType){
         Object.assign(update, { trialActive:true, trialUsed:true, trialPlan: sel.value, trialStartedAt: serverTimestamp(), paywallLocked:false });
       }
       await updateDoc(doc(db,USERS_COL,sel.dataset.verify), update);
-      if(isTrialType) notifyUser(sel.dataset.verify, `تم تفعيل توثيق «${sel.value==='company'?'الشركات':'العام'}» لحسابك — عندك تجربة مجانية 3 أيام، وبعدها هيلزم الدفع للاستمرار`);
+      if(isTrialType) notifyUser(sel.dataset.verify, `تم تفعيل توثيق «${TYPE_LABELS[sel.value]||sel.value}» لحسابك — عندك تجربة مجانية 3 أيام، وبعدها هيلزم الدفع للاستمرار`);
     }
     catch(e){ console.error(e); toast("تعذر تنفيذ العملية، حاول تاني"); }
   });

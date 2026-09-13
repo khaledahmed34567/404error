@@ -384,7 +384,7 @@
 
       <div class="glass-card section-pad">
         <h3 style="margin:0 0 4px;">طلب توثيق</h3>
-        <p class="subtitle" style="margin:0 0 12px; text-align:right;">ارفع صورة هويتك، وفريقنا هيراجع طلبك</p>
+        <p class="subtitle" style="margin:0 0 12px; text-align:right;">ارفع صورة هويتك الوطنية من الوجهين، وفريقنا هيراجع طلبك</p>
         <div id="verify-status-box"></div>
         <div id="verify-form">
           <div class="field"><label>نوع التوثيق المطلوب</label>
@@ -392,13 +392,32 @@
               <option value="pro">توثيق برو</option>
               <option value="investigator">شخصية موثّقة / محقق منها</option>
               <option value="developer">توثيق مبرمجين</option>
+              <option value="engineer">توثيق مهندسين</option>
+              <option value="company">توثيق شركات</option>
+              <option value="general">توثيق عام</option>
+              <option value="courses">منصة كورسات</option>
+              <option value="cybersecurity">أمن سيبراني</option>
+              <option value="ai">ذكاء اصطناعي</option>
+              <option value="creator">صانع محتوى</option>
+              <option value="medical">طبي</option>
+              <option value="artist">فنان أو مصمم</option>
             </select>
           </div>
-          <input type="file" id="verify-id-file" accept="image/*" style="display:none;">
-          <button class="btn btn-ghost btn-sm" id="btn-upload-id">رفع صورة الهوية</button>
+          <input type="file" id="verify-id-file-front" accept="image/*" style="display:none;">
+          <button class="btn btn-ghost btn-sm" id="btn-upload-id-front" style="width:100%;">رفع صورة الهوية الوطنية (وش)</button>
+          <input type="file" id="verify-id-file-back" accept="image/*" style="display:none;">
+          <button class="btn btn-ghost btn-sm" id="btn-upload-id-back" style="width:100%; margin-top:8px;">رفع صورة الهوية الوطنية (ضهر)</button>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12.5px; color:var(--ink-soft); cursor:pointer;">
+            <input type="checkbox" id="verify-hide-id-number" style="width:16px; height:16px;">
+            إخفاء الرقم القومي في الصورة (غطّيه بإصبعك أو برنامج تحرير قبل الرفع)
+          </label>
           <p class="post-username" id="verify-id-status" style="margin-top:8px;"></p>
           <button class="btn btn-primary" style="margin-top:12px;" id="btn-submit-verify">إرسال طلب التوثيق</button>
         </div>
+        <details style="margin-top:14px;">
+          <summary style="cursor:pointer; font-weight:700; font-size:13px;">أنواع التوثيق ومميزاتها</summary>
+          <div id="verify-types-reference" style="margin-top:10px;"></div>
+        </details>
       </div>
 
       <div class="glass-card section-pad">
