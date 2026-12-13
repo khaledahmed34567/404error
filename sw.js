@@ -28,7 +28,17 @@ self.addEventListener("fetch", (e)=>{
           caches.open(CACHE_NAME).then(c=>c.put(e.request, clone));
         }
         return res;
-      }).catch(()=> caches.match(e.request))
+      }).catch(async ()=>{
+        const hit = await caches.match(e.request);
+        if(hit) return hit;
+        // تنقّل لصفحة مش متخزنة والتطبيق أوفلاين: نرجّع هيكل التطبيق بدل صفحة خطأ المتصفح،
+        // لأن الشاشات كلها جوه نفس الصفحة.
+        if(e.request.mode === "navigate"){
+          const shell = await caches.match("./index.html");
+          if(shell) return shell;
+        }
+        return Response.error();
+      })
     );
     return;
   }
