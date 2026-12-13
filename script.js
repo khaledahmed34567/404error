@@ -747,12 +747,17 @@ $("btn-finish-register").onclick = async ()=>{
 /* ============================================================
    قفل PIN عند فتح التطبيق
    ============================================================ */
+/* التخزين في الجلسة مش مضمون: المتصفح ممكن يمنع تخزين الموقع. أي استثناء من هنا كان بيمنع
+   المستخدم من الدخول للتطبيق نفسه، أو بيسيبه واقف على شاشة القفل بعد ما كتب الرمز الصح. */
+function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+function ssSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+
 $("pinlock-inputs").addEventListener("input", async ()=>{
   const val = pinValue("pinlock-inputs");
   if(val.length===6){
     const hash = await sha256(val);
     if(myProfile && hash === myProfile.pinHash){
-      sessionStorage.setItem("pinVerified","1");
+      ssSet("pinVerified","1");
       $("pinlock-error").style.display="none";
       enterApp();
     }else{
@@ -889,13 +894,13 @@ async function proceedAfterAuth(user, profile){
       const hash = await sha256(pin);
       await updateDoc(doc(db, USERS_COL, user.uid), { pinHash: hash });
       myProfile.pinHash = hash;
-      sessionStorage.setItem("pinVerified","1");
+      ssSet("pinVerified","1");
       enterApp();
     };
     return;
   }
 
-  if(myProfile.pinLockDisabled || sessionStorage.getItem("pinVerified")==="1"){ enterApp(); }
+  if(myProfile.pinLockDisabled || ssGet("pinVerified")==="1"){ enterApp(); }
   else{ show("screen-pinlock"); clearPinInputs("pinlock-inputs"); }
 
   sendLoginWelcome(user, myProfile);
@@ -1021,8 +1026,8 @@ function renderBannedScreen(){
 
 /* تسجيل الدخول/الخروج بيوصل كرسالة من حساب الدعم في الشات، بدون أي إيميل حقيقي وبدون إظهار إيميل الفريق للمستخدم */
 async function sendLoginWelcome(user, profile){
-  if(sessionStorage.getItem("welcomeSent")==="1") return;
-  sessionStorage.setItem("welcomeSent","1");
+  if(ssGet("welcomeSent")==="1") return;
+  ssSet("welcomeSent","1");
   await notifyUser(user.uid, `تم تسجيل الدخول إلى حسابك يا ${profile.fullName} — لو مش إنت، غيّر كلمة المرور فورًا من الإعدادات`, true);
   if(profile.securityEmailEnabled && user.email){
     try{
