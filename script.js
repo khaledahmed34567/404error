@@ -723,7 +723,9 @@ $("btn-finish-register").onclick = async ()=>{
     };
     await setDoc(doc(db, USERS_COL, uid), profileData);
     sendEmailVerification(currentUser).catch(()=>{});
-    sessionStorage.setItem("pinVerified","1");
+    // الحساب اتعمل خلاص في Firestore؛ لو التخزين ممنوع من المتصفح منكملش التسجيل عشانه.
+    try { sessionStorage.setItem("pinVerified","1"); } catch(e) {}
+
     awaitingManualFlow = false;
     myProfile = { id: uid, ...profileData };
     toast("تم إنشاء الحساب بنجاح");
