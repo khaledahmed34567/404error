@@ -1,5 +1,5 @@
-const CACHE_NAME = "app404-v2";
-const CORE_ASSETS = ["./index.html","./style.css","./script.js","./manifest.json"];
+const CACHE_NAME = "app404-v3";
+const CORE_ASSETS = ["./index.html","./style.css","./script.js","./manifest.json","./icon-192.png","./icon-512.png"];
 
 self.addEventListener("install", (e)=>{
   e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CORE_ASSETS)).catch(()=>{}));
