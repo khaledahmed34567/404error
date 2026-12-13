@@ -477,14 +477,15 @@ function registerFailedLoginAttempt(){
   }else{
     state.count++;
   }
-  localStorage.setItem("loginAttempts", JSON.stringify(state));
+  // التخزين ممكن يكون ممنوع في المتصفح؛ ساعتها الحد الأقصى بيتحسب في الجلسة دي بس بدل ما الدخول يوقف.
+  try{ localStorage.setItem("loginAttempts", JSON.stringify(state)); }catch(e){}
   return state;
 }
 function checkLoginAttemptsAllowed(){
   const state = getLoginAttemptState();
   if(!state) return { allowed:true };
   const elapsed = Date.now() - state.firstAttemptAt;
-  if(elapsed > LOGIN_ATTEMPT_WINDOW_MS){ localStorage.removeItem("loginAttempts"); return { allowed:true }; }
+  if(elapsed > LOGIN_ATTEMPT_WINDOW_MS){ try{ localStorage.removeItem("loginAttempts"); }catch(e){} return { allowed:true }; }
   if(state.count >= LOGIN_ATTEMPT_LIMIT){
     const minutesLeft = Math.ceil((LOGIN_ATTEMPT_WINDOW_MS - elapsed)/60000);
     return { allowed:false, minutesLeft };
@@ -513,7 +514,7 @@ $("btn-login").onclick = async ()=>{
       $("login-error").style.display="block";
     }else{
       await signInWithEmailAndPassword(auth, email, pass);
-      localStorage.removeItem("loginAttempts");
+      try{ localStorage.removeItem("loginAttempts"); }catch(e){}
     }
   }catch(err){
     registerFailedLoginAttempt();
@@ -3552,7 +3553,11 @@ function openStoryComposerModal(){
   };
 }
 
-let __seenStoryAuthors = new Set(JSON.parse(sessionStorage.getItem("seenStoryAuthors")||"[]"));
+function readSeenStoryAuthors(){
+  try{ return new Set(JSON.parse(sessionStorage.getItem("seenStoryAuthors")||"[]")); }catch(e){ return new Set(); }
+}
+// القراءة دي على مستوى الملف: لو رمت استثناء (تخزين ممنوع أو قيمة بايظة) كان الملف كله بيقف عند السطر ده.
+let __seenStoryAuthors = readSeenStoryAuthors();
 async function renderStoriesBar(){
   const wrap = $("stories-bar");
   if(!wrap || !myProfile) return;
@@ -3606,7 +3611,7 @@ async function openStoryViewer(authorUid, stories){
   if(!stories || !stories.length) return;
   storyViewerState = { authorUid, stories, index:0, timer:null };
   __seenStoryAuthors.add(authorUid);
-  sessionStorage.setItem("seenStoryAuthors", JSON.stringify([...__seenStoryAuthors]));
+  try{ sessionStorage.setItem("seenStoryAuthors", JSON.stringify([...__seenStoryAuthors])); }catch(e){}
   show("screen-story-viewer");
   renderStorySlide();
 }
